@@ -2,6 +2,8 @@
 
 Cobro de órdenes de reparación, mecánica y tintorería con **CoDi®** vía **pey** a **$0.00 de comisión** y liberación instantánea de **Vale de Entrega QR + Garantía Digital**.
 
+*Demo en vivo: https://tallerya.onrender.com · Video (máx. 3 min): https://youtu.be/Wu1uaxFYQ6E*
+
 > **Por qué nace:** Talleres de reparación, mecánicos y tintorerías pierden margen con terminales del 3.5%–4% o cobran solo en efectivo, y las notas de papel se pierden. TallerYa permite aprobar y pagar la orden desde el celular en cuanto está lista y entrega un vale QR con garantía digital verificada.
 
 ---
