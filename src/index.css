@@ -22,3 +22,106 @@
     display: none !important;
   }
 }
+
+/* Fintech motion & tactile micro-interactions */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-image: radial-gradient(circle at 12% 10%, rgba(29, 78, 216, 0.10), transparent 42%), radial-gradient(circle at 88% 14%, rgba(16, 185, 129, 0.08), transparent 38%);
+  background-attachment: fixed;
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes qrPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes qrGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.22), 0 10px 25px -10px rgba(15, 23, 42, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0), 0 12px 28px -10px rgba(15, 23, 42, 0.20);
+  }
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.65;
+  }
+}
+
+main > * {
+  animation: fadeUpIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+main > *:nth-child(2) { animation-delay: 0.05s; }
+main > *:nth-child(3) { animation-delay: 0.10s; }
+main > *:nth-child(4) { animation-delay: 0.15s; }
+
+img[alt*="QR"] {
+  animation: qrPopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both, qrGlow 2.8s ease-in-out infinite;
+}
+
+span.rounded-full.bg-emerald-500,
+span.rounded-full.bg-emerald-600,
+span.rounded-full.bg-green-500 {
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+button:not(:disabled),
+a[class*="rounded-full"],
+a[class*="rounded-2xl"],
+a[class*="rounded-xl"] {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+
+button:not(:disabled):hover,
+a[class*="rounded-full"]:hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+[class*="rounded-3xl"],
+[class*="rounded-2xl"] {
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+details[open] > *:not(summary) {
+  animation: fadeUpIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
