@@ -8,6 +8,13 @@ interface ProjectStorySectionProps {
 export function ProjectStorySection({ githubRepoUrl, onOpenCodeModal }: ProjectStorySectionProps) {
   return (
     <section className="space-y-6 pt-4">
+      <details className="group rounded-3xl border border-black/10 bg-white/85 px-6 py-4 shadow-2xs">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold text-neutral-600 select-none">
+          <span>Historia, arquitectura y próximos pasos del proyecto</span>
+          <span className="rounded-full bg-neutral-100 px-3 py-1 text-[11px] font-bold text-neutral-700 group-open:hidden">Ver detalles</span>
+          <span className="hidden rounded-full bg-neutral-100 px-3 py-1 text-[11px] font-bold text-neutral-700 group-open:inline">Ocultar</span>
+        </summary>
+        <div className="mt-6 space-y-10">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1D4ED8]">
           ¿Por qué nace TallerYa?
@@ -125,6 +132,8 @@ export function ProjectStorySection({ githubRepoUrl, onOpenCodeModal }: ProjectS
           </div>
         </div>
       </div>
+        </div>
+      </details>
     </section>
   );
 }

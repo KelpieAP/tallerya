@@ -121,6 +121,15 @@ app.use(express.json({ limit: '1mb' }));
 /**
  * 2. CONFIGURACIÓN
  */
+app.get('/api/health', (_req, res) => {
+  res.json({
+    ok: true,
+    app: 'tallerya',
+    peyMode: peyClient.isProduction ? 'production' : 'sandbox',
+    hasWebhookSecret: peyClient.hasWebhookSecret,
+  });
+});
+
 app.get('/api/config', (_req, res) => {
   const status: SystemConfigStatus = {
     peyMode: peyClient.isProduction ? 'production' : 'sandbox',
