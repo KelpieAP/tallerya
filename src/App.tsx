@@ -22,6 +22,7 @@ import { ProjectStorySection } from './components/ProjectStorySection';
 import { LiveEngineShowcase } from './components/LiveEngineShowcase';
 import { CompactMenu } from './components/CompactMenu';
 import { RevealSection } from './components/RevealSection';
+import { ReceiptModal } from './components/ReceiptModal';
 
 interface WorkshopSummary {
   id: string;
@@ -66,6 +67,7 @@ export default function App() {
   const [creatingOrder, setCreatingOrder] = useState(false);
 
   const [legalModal, setLegalModal] = useState<'privacy' | 'howto' | 'code' | null>(null);
+  const [showReceiptModal, setShowReceiptModal] = useState(false);
   const [toast, setToast] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
   const showToast = (type: 'ok' | 'err', text: string) => {
@@ -352,6 +354,31 @@ export default function App() {
           </div>
         </div>
         {legalModal && <LegalModal mode={legalModal} githubRepoUrl={config?.githubRepoUrl} onClose={() => setLegalModal(null)} />}
+
+      {showReceiptModal && workshop && activeOrder && (
+        <ReceiptModal
+          onClose={() => setShowReceiptModal(false)}
+          accentColor="#1D4ED8"
+          badgeText="VALE DE ENTREGA Y GARANTÍA DIGITAL · CODI®"
+          title={workshop.name}
+          subtitle={`${workshop.category} · ${workshop.city}`}
+          folio={`${activeOrder.folio} · Vale ${activeOrder.pickupCode || 'LIBERADO'}`}
+          rows={[
+            { label: 'Cliente', value: activeOrder.clientName, bold: true },
+            { label: 'Equipo / Servicio', value: activeOrder.itemLabel },
+            { label: 'Garantía digital', value: `${activeOrder.warrantyDays} días` },
+            { label: 'Comisión bancaria', value: '$0.00 MXN' },
+          ]}
+          items={activeOrder.lineItems.map((li) => ({
+            label: li.label,
+            amount: `$${li.priceMxn.toFixed(2)}`,
+          }))}
+          totalLabel="Total liquidado con CoDi®"
+          totalValue={`$${(activeOrder.chargedAmountMxn ?? activeOrder.totalMxn).toFixed(2)} MXN`}
+          qrDataUrl={activeOrder.pickupQrDataUrl}
+          qrCaption={`Vale QR de garantía · ${activeOrder.pickupCode || ''}`}
+        />
+      )}
       </div>
     );
   }
@@ -591,7 +618,7 @@ export default function App() {
                             <button type="button" onClick={() => void handleValidatePickup()} disabled={validating} className="flex cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#1D4ED8] py-2.5 text-xs font-bold text-white">
                               <ClipboardCheck className="h-3.5 w-3.5" /> Validar entrega
                             </button>
-                            <button type="button" onClick={() => window.print()} className="flex cursor-pointer items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white py-2.5 text-xs font-bold">
+                            <button type="button" onClick={() => setShowReceiptModal(true)} className="flex cursor-pointer items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white py-2.5 text-xs font-bold">
                               <Printer className="h-3.5 w-3.5" /> Imprimir
                             </button>
                           </div>
@@ -710,6 +737,31 @@ export default function App() {
       )}
 
       {legalModal && <LegalModal mode={legalModal} githubRepoUrl={config?.githubRepoUrl} onClose={() => setLegalModal(null)} />}
+
+      {showReceiptModal && workshop && activeOrder && (
+        <ReceiptModal
+          onClose={() => setShowReceiptModal(false)}
+          accentColor="#1D4ED8"
+          badgeText="VALE DE ENTREGA Y GARANTÍA DIGITAL · CODI®"
+          title={workshop.name}
+          subtitle={`${workshop.category} · ${workshop.city}`}
+          folio={`${activeOrder.folio} · Vale ${activeOrder.pickupCode || 'LIBERADO'}`}
+          rows={[
+            { label: 'Cliente', value: activeOrder.clientName, bold: true },
+            { label: 'Equipo / Servicio', value: activeOrder.itemLabel },
+            { label: 'Garantía digital', value: `${activeOrder.warrantyDays} días` },
+            { label: 'Comisión bancaria', value: '$0.00 MXN' },
+          ]}
+          items={activeOrder.lineItems.map((li) => ({
+            label: li.label,
+            amount: `$${li.priceMxn.toFixed(2)}`,
+          }))}
+          totalLabel="Total liquidado con CoDi®"
+          totalValue={`$${(activeOrder.chargedAmountMxn ?? activeOrder.totalMxn).toFixed(2)} MXN`}
+          qrDataUrl={activeOrder.pickupQrDataUrl}
+          qrCaption={`Vale QR de garantía · ${activeOrder.pickupCode || ''}`}
+        />
+      )}
     </div>
   );
 }
