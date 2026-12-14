@@ -43,6 +43,9 @@ export function LegalModal({ mode, githubRepoUrl, onClose }: LegalModalProps) {
             <p>
               <strong>Sin custodia de fondos:</strong> los cobros se liquidan directamente de cuenta a cuenta vía <strong>Banxico CoDi® / SPEI</strong> mediante la API de <strong>pey</strong> ($0.00 comisión bancaria), conforme a los lineamientos de interoperabilidad CoDi® y cumplimiento LFPDPPP.
             </p>
+            <p>
+              <strong>Analítica anónima de usabilidad:</strong> utilizamos Microsoft Clarity con enmascaramiento estricto de campos únicamente para analizar navegación y mejorar la experiencia de la demostración; nunca se capturan números telefónicos, RFC, CLABE ni datos bancarios.
+            </p>
           </div>
         ) : mode === 'code' ? (
           <div className="space-y-4 text-xs leading-relaxed text-slate-600">
