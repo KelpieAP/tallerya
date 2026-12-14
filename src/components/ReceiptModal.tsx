@@ -1,4 +1,5 @@
 import { Printer, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
 
 export interface ReceiptRow {
   label: string;
@@ -15,6 +16,7 @@ interface ReceiptModalProps {
   onClose: () => void;
   accentColor?: string;
   badgeText: string;
+  badgeTone?: 'emerald' | 'amber' | 'slate';
   title: string;
   subtitle?: string;
   folio?: string;
@@ -22,6 +24,7 @@ interface ReceiptModalProps {
   items?: ReceiptItem[];
   totalLabel?: string;
   totalValue: string;
+  demoNote?: string;
   qrDataUrl?: string;
   qrCaption?: string;
   note?: string;
@@ -87,6 +90,16 @@ export function printIsolatedHtml(docTitle: string, bodyHtml: string): void {
       color: #065f46;
       border: 1px solid #a7f3d0;
     }
+    .badge-amber {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .badge-slate {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
     h1 { margin: 12px 0 4px; font-size: 20px; line-height: 1.2; }
     .sub { margin: 0 0 14px; font-size: 12px; color: #6b7280; }
     .divider { border-top: 1px dashed #d1d5db; margin: 14px 0; }
@@ -98,98 +111,108 @@ export function printIsolatedHtml(docTitle: string, bodyHtml: string): void {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 12px 14px;
       margin-top: 14px;
+      padding: 12px 14px;
+      background: #f9fafb;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
     }
-    .total-lbl { font-size: 12px; font-weight: 700; }
-    .total-val { font-size: 22px; font-weight: 800; }
-    .qr-wrap { text-align: center; margin-top: 16px; }
-    .qr-wrap img { width: 150px; height: 150px; border: 1px solid #e5e7eb; border-radius: 12px; padding: 6px; }
-    .qr-cap { font-size: 11px; color: #4b5563; margin-top: 6px; font-weight: 600; }
-    .foot { margin-top: 16px; text-align: center; font-size: 10px; color: #6b7280; line-height: 1.5; }
+    .total-lbl { font-size: 12px; font-weight: 700; color: #374151; }
+    .total-val { font-size: 20px; font-weight: 800; white-space: nowrap; }
+    .demo-note {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .qr { text-align: center; margin-top: 16px; }
+    .qr img { width: 150px; height: 150px; border: 1px solid #e5e7eb; border-radius: 12px; padding: 6px; }
+    .qr-cap { font-size: 11px; color: #4b5563; margin-top: 6px; }
+    .foot { margin-top: 16px; font-size: 10px; color: #9ca3af; text-align: center; }
   </style>
 </head>
-<body>${bodyHtml}</body>
+<body>
+  ${bodyHtml}
+</body>
 </html>`);
   doc.close();
 
-  const triggerPrint = () => {
+  const cleanup = () => {
+    setTimeout(() => {
+      if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+    }, 500);
+  };
+
+  setTimeout(() => {
     try {
       iframe.contentWindow?.focus();
       iframe.contentWindow?.print();
     } finally {
-      window.setTimeout(() => {
-        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-      }, 1500);
+      cleanup();
     }
-  };
-
-  const imgs = Array.from(doc.images);
-  if (imgs.length === 0) {
-    window.setTimeout(triggerPrint, 80);
-    return;
-  }
-
-  let settled = 0;
-  const done = () => {
-    settled += 1;
-    if (settled >= imgs.length) window.setTimeout(triggerPrint, 80);
-  };
-  imgs.forEach((img) => {
-    if (img.complete) done();
-    else {
-      img.addEventListener('load', done, { once: true });
-      img.addEventListener('error', done, { once: true });
-    }
-  });
+  }, 120);
 }
 
 export function ReceiptModal({
   onClose,
-  accentColor = '#1C1917',
+  accentColor = '#059669',
   badgeText,
+  badgeTone = 'emerald',
   title,
   subtitle,
   folio,
   rows,
   items,
-  totalLabel = 'Total pagado con CoDi®',
+  totalLabel = 'Total pagado',
   totalValue,
+  demoNote,
   qrDataUrl,
   qrCaption,
   note,
 }: ReceiptModalProps) {
+  const badgeClasses =
+    badgeTone === 'amber'
+      ? 'border-amber-200 bg-amber-50 text-amber-900'
+      : badgeTone === 'slate'
+        ? 'border-slate-200 bg-slate-100 text-slate-700'
+        : 'border-emerald-200 bg-emerald-50 text-emerald-800';
+
   const handlePrint = () => {
     const rowsHtml = rows
       .map(
         (r) =>
-          `<div class="row"><span class="lbl">${esc(r.label)}</span><span class="val" style="${
-            r.bold ? 'font-weight:800;' : ''
-          }">${esc(r.value)}</span></div>`
+          `<div class="row"><span class="lbl">${esc(r.label)}</span><span class="val">${esc(r.value)}</span></div>`
       )
       .join('');
 
     const itemsHtml =
       items && items.length > 0
-        ? `<div class="divider"></div><div class="items-title">Detalle</div>${items
-            .map(
-              (it) =>
-                `<div class="row"><span>${esc(it.label)}</span><span class="val">${esc(it.amount)}</span></div>`
-            )
-            .join('')}`
+        ? `<div class="divider"></div>
+           <div class="items-title">Detalle</div>
+           ${items
+             .map(
+               (it) =>
+                 `<div class="row"><span class="lbl">${esc(it.label)}</span><span class="val">${esc(it.amount)}</span></div>`
+             )
+             .join('')}`
         : '';
 
     const qrHtml = qrDataUrl
-      ? `<div class="qr-wrap"><img src="${qrDataUrl}" alt="QR" />${
+      ? `<div class="qr"><img src="${qrDataUrl}" alt="QR" />${
           qrCaption ? `<div class="qr-cap">${esc(qrCaption)}</div>` : ''
         }</div>`
       : '';
 
+    const printBadgeClass =
+      badgeTone === 'amber' ? 'badge badge-amber' : badgeTone === 'slate' ? 'badge badge-slate' : 'badge';
+
     const bodyHtml = `<div class="sheet">
-      <span class="badge">${esc(badgeText)}</span>
+      <span class="${printBadgeClass}">${esc(badgeText)}</span>
       <h1>${esc(title)}</h1>
       ${subtitle ? `<p class="sub">${esc(subtitle)}</p>` : ''}
       ${folio ? `<p class="sub" style="font-family:monospace;">Folio: ${esc(folio)}</p>` : ''}
@@ -200,29 +223,31 @@ export function ReceiptModal({
         <span class="total-lbl">${esc(totalLabel)}</span>
         <span class="total-val" style="color:${esc(accentColor)};">${esc(totalValue)}</span>
       </div>
+      ${demoNote ? `<div class="demo-note">${esc(demoNote)}</div>` : ''}
       ${qrHtml}
       ${note ? `<p class="foot">${esc(note)}</p>` : ''}
-      <p class="foot">Comprobante demostrativo · Hackatón México 2026 · Kelpie Alcalá<br/>Liquidación SPEI vía pey ($0.00 comisión)</p>
+      <p class="foot">Comprobante demostrativo · Hackatón México 2026 · Kelpie Alcalá<br/>Liquidación directa SPEI vía pey ($0.00 comisión)</p>
     </div>`;
 
     printIsolatedHtml(`${title} — Comprobante`, bodyHtml);
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+  const modal = (
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs">
       <div className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-black/10 bg-white p-6 text-[#111827] shadow-2xl">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Cerrar"
-          className="absolute top-4 right-4 cursor-pointer rounded-full border border-black/10 bg-black/5 p-1.5 text-slate-600 hover:bg-black/10"
-        >
-          <X className="h-4 w-4" />
-        </button>
-
-        <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[10px] font-extrabold tracking-wider text-emerald-800 uppercase">
-          {badgeText}
-        </span>
+        <div className="flex items-start justify-between gap-3">
+          <span className={`inline-block rounded-full border px-3 py-1 text-[10px] font-extrabold tracking-wider uppercase ${badgeClasses}`}>
+            {badgeText}
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar"
+            className="shrink-0 cursor-pointer rounded-full border border-black/10 bg-black/5 p-1.5 text-slate-600 hover:bg-black/10"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
 
         <h3 className="mt-3 text-xl font-extrabold">{title}</h3>
         {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
@@ -248,19 +273,25 @@ export function ReceiptModal({
               {items.map((it, idx) => (
                 <div key={idx} className="flex justify-between gap-2">
                   <span className="text-slate-700">{it.label}</span>
-                  <span className="font-mono font-semibold">{it.amount}</span>
+                  <span className="font-mono font-semibold whitespace-nowrap">{it.amount}</span>
                 </div>
               ))}
             </div>
           </div>
         )}
 
-        <div className="mt-4 flex items-baseline justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+        <div className="mt-4 flex items-baseline justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
           <span className="text-xs font-bold text-slate-700">{totalLabel}</span>
-          <span className="text-2xl font-extrabold" style={{ color: accentColor }}>
+          <span className="text-2xl font-extrabold whitespace-nowrap" style={{ color: accentColor }}>
             {totalValue}
           </span>
         </div>
+
+        {demoNote && (
+          <p className="mt-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-center text-[11px] font-semibold text-amber-900">
+            {demoNote}
+          </p>
+        )}
 
         {qrDataUrl && (
           <div className="mt-4 text-center">
@@ -300,4 +331,7 @@ export function ReceiptModal({
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') return modal;
+  return createPortal(modal, document.body);
 }

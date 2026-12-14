@@ -19,10 +19,12 @@ import type {
 } from '../shared/types';
 import { LegalModal } from './components/LegalModals';
 import { ProjectStorySection } from './components/ProjectStorySection';
-import { LiveEngineShowcase } from './components/LiveEngineShowcase';
 import { CompactMenu } from './components/CompactMenu';
 import { RevealSection } from './components/RevealSection';
 import { ReceiptModal } from './components/ReceiptModal';
+
+const fmtMxn = (n: number) =>
+  `$${n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 interface WorkshopSummary {
   id: string;
@@ -305,7 +307,7 @@ export default function App() {
     return (
       <div className="blueprint-grid min-h-screen px-4 py-6 text-[#0F172A]">
         {toast && (
-          <div className="fixed top-4 right-4 z-50 rounded-xl border border-[#93C5FD] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
+          <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto rounded-xl border border-[#93C5FD] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
             {toast.text}
           </div>
         )}
@@ -371,10 +373,15 @@ export default function App() {
           ]}
           items={activeOrder.lineItems.map((li) => ({
             label: li.label,
-            amount: `$${li.priceMxn.toFixed(2)}`,
+            amount: fmtMxn(li.priceMxn),
           }))}
-          totalLabel="Total liquidado con CoDi®"
-          totalValue={`$${(activeOrder.chargedAmountMxn ?? activeOrder.totalMxn).toFixed(2)} MXN`}
+          totalLabel="Total del servicio"
+          totalValue={`${fmtMxn(activeOrder.totalMxn)} MXN`}
+          demoNote={
+            activeOrder.chargedAmountMxn === 0.01
+              ? 'Modo Demo Jurado: cobro real enviado a Banxico CoDi® por $0.01 MXN'
+              : undefined
+          }
           qrDataUrl={activeOrder.pickupQrDataUrl}
           qrCaption={`Vale QR de garantía · ${activeOrder.pickupCode || ''}`}
         />
@@ -395,7 +402,7 @@ export default function App() {
   return (
     <div className="blueprint-grid min-h-screen text-[#0F172A]">
       {toast && (
-        <div className="fixed top-4 right-4 z-50 max-w-sm rounded-xl border border-[#93C5FD] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
+        <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-xl border border-[#93C5FD] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
           <div className="flex items-center gap-2">
             <span className={`h-2 w-2 rounded-full ${toast.type === 'ok' ? 'bg-emerald-600' : 'bg-[#EA580C]'}`} />
             <span>{toast.text}</span>
@@ -534,19 +541,21 @@ export default function App() {
                         {activeOrder.lineItems.map((li, i) => (
                           <div key={i} className="flex justify-between py-2.5">
                             <span className="text-slate-600">{li.label}</span>
-                            <strong className="font-mono">${li.priceMxn.toFixed(2)}</strong>
+                            <strong className="font-mono">{fmtMxn(li.priceMxn)}</strong>
                           </div>
                         ))}
                       </div>
-                      <div className="mt-3 flex items-baseline justify-between border-t border-[#DCE8FA] pt-3">
-                        <strong className="text-base">Total neto SPEI CoDi®</strong>
+                      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-t border-[#DCE8FA] pt-3">
+                        <div>
+                          <strong className="text-base">Total del servicio</strong>
+                          {(isPaidSelected ? activeOrder.chargedAmountMxn === 0.01 : isDemoPesoMode) && (
+                            <div className="mt-1 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-900">
+                              Modo Demo Jurado · Cobro CoDi®: $0.01 MXN
+                            </div>
+                          )}
+                        </div>
                         <strong className="font-mono text-2xl text-[#1D4ED8]">
-                          ${(isPaidSelected
-                            ? activeOrder.chargedAmountMxn ?? activeOrder.totalMxn
-                            : isDemoPesoMode
-                              ? 0.01
-                              : activeOrder.totalMxn
-                          ).toFixed(2)} MXN
+                          {fmtMxn(activeOrder.totalMxn)} MXN
                         </strong>
                       </div>
                     </div>
@@ -577,7 +586,7 @@ export default function App() {
                               <div className="text-[11px] text-slate-500">{o.clientName}</div>
                             </div>
                             <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                              <span className="font-mono text-xs font-bold">${o.totalMxn.toFixed(0)}</span>
+                              <span className="font-mono text-xs font-bold">{fmtMxn(o.totalMxn)}</span>
                               {o.status === 'in_workshop' ? (
                                 <button type="button" onClick={() => void handleMarkReady(o.id)} className="cursor-pointer rounded-lg bg-[#EA580C] px-2.5 py-1 text-[11px] font-bold text-white">
                                   Marcar listo
@@ -633,6 +642,12 @@ export default function App() {
                         </div>
                       ) : activeOrder.status === 'pending_pay' ? (
                         <div className="mt-5 space-y-3 rounded-xl border border-[#93C5FD] bg-[#EFF6FF] p-4 text-center">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-mono font-bold text-[#1D4ED8]">{activeOrder.folio}</span>
+                            <span className="rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-900">
+                              {fmtMxn(activeOrder.totalMxn)} MXN{isDemoPesoMode ? ' · Demo $0.01' : ''}
+                            </span>
+                          </div>
                           {activeOrder.peyMethod === 'qr' && activeOrder.peyQrDataUrl ? (
                             <img src={activeOrder.peyQrDataUrl} alt="QR CoDi" className="mx-auto h-40 w-40 rounded-xl border border-[#93C5FD] bg-white p-1.5" />
                           ) : (
@@ -673,10 +688,6 @@ export default function App() {
                   )}
                 </aside>
               </div>
-            </RevealSection>
-
-            <RevealSection delayMs={60}>
-              <LiveEngineShowcase />
             </RevealSection>
 
             <RevealSection delayMs={120}>
@@ -754,10 +765,15 @@ export default function App() {
           ]}
           items={activeOrder.lineItems.map((li) => ({
             label: li.label,
-            amount: `$${li.priceMxn.toFixed(2)}`,
+            amount: fmtMxn(li.priceMxn),
           }))}
-          totalLabel="Total liquidado con CoDi®"
-          totalValue={`$${(activeOrder.chargedAmountMxn ?? activeOrder.totalMxn).toFixed(2)} MXN`}
+          totalLabel="Total del servicio"
+          totalValue={`${fmtMxn(activeOrder.totalMxn)} MXN`}
+          demoNote={
+            activeOrder.chargedAmountMxn === 0.01
+              ? 'Modo Demo Jurado: cobro real enviado a Banxico CoDi® por $0.01 MXN'
+              : undefined
+          }
           qrDataUrl={activeOrder.pickupQrDataUrl}
           qrCaption={`Vale QR de garantía · ${activeOrder.pickupCode || ''}`}
         />
