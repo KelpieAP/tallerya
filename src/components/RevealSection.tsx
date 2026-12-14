@@ -8,7 +8,7 @@ interface RevealSectionProps {
 
 export function RevealSection({ children, className = '', delayMs = 0 }: RevealSectionProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(delayMs === 0);
 
   useEffect(() => {
     const el = ref.current;

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Printer, X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 
@@ -175,6 +176,14 @@ export function ReceiptModal({
   qrCaption,
   note,
 }: ReceiptModalProps) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   const badgeClasses =
     badgeTone === 'amber'
       ? 'border-amber-200 bg-amber-50 text-amber-900'
@@ -233,8 +242,8 @@ export function ReceiptModal({
   };
 
   const modal = (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs">
-      <div className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-black/10 bg-white p-6 text-[#111827] shadow-2xl">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[90] flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs">
+      <div className="relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl border border-black/10 bg-white p-5 text-[#111827] shadow-2xl">
         <div className="flex items-start justify-between gap-3">
           <span className={`inline-block rounded-full border px-3 py-1 text-[10px] font-extrabold tracking-wider uppercase ${badgeClasses}`}>
             {badgeText}
@@ -253,7 +262,7 @@ export function ReceiptModal({
         {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
         {folio && <p className="mt-1 font-mono text-[11px] text-slate-500">Folio: {folio}</p>}
 
-        <div className="my-4 border-t border-dashed border-slate-300" />
+        <div className="my-3 border-t border-dashed border-slate-300" />
 
         <div className="space-y-2 text-xs">
           {rows.map((r, idx) => (
@@ -298,7 +307,7 @@ export function ReceiptModal({
             <img
               src={qrDataUrl}
               alt="QR comprobante"
-              className="mx-auto h-36 w-36 rounded-2xl border border-slate-200 bg-white p-1.5"
+              className="mx-auto h-32 w-32 rounded-2xl border border-slate-200 bg-white p-1.5"
             />
             {qrCaption && <p className="mt-1.5 text-[11px] font-semibold text-slate-600">{qrCaption}</p>}
           </div>
@@ -310,7 +319,7 @@ export function ReceiptModal({
           Comprobante demostrativo · Hackatón México 2026 · Kelpie Alcalá
         </p>
 
-        <div className="mt-5 flex gap-2.5">
+        <div className="mt-4 flex gap-2.5">
           <button
             type="button"
             onClick={handlePrint}

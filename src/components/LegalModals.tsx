@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Code2, ExternalLink, X } from 'lucide-react';
 
 interface LegalModalProps {
@@ -7,8 +8,15 @@ interface LegalModalProps {
 }
 
 export function LegalModal({ mode, githubRepoUrl, onClose }: LegalModalProps) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-xs">
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-xs">
       <div className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
         <button
           type="button"

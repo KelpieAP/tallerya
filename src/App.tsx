@@ -430,7 +430,13 @@ export default function App() {
             <a href="#vale-garantia" className="hidden hover:text-[#1D4ED8] sm:inline">Garantía QR</a>
             <CompactMenu
               isDemoPesoMode={isDemoPesoMode}
-              onToggleDemoPeso={() => setIsDemoPesoMode((v) => !v)}
+              onToggleDemoPeso={() => {
+                setIsDemoPesoMode((v) => {
+                  const next = !v;
+                  showToast('ok', next ? 'Modo Jurado ($0.01 MXN) activado.' : 'Modo Monto Real activado.');
+                  return next;
+                });
+              }}
               peyMode={config?.peyMode}
               videoUrl="https://youtu.be/Wu1uaxFYQ6E"
               githubRepoUrl={config?.githubRepoUrl}
@@ -637,7 +643,7 @@ export default function App() {
                             </p>
                           )}
                           <button type="button" onClick={() => void handleTestIdempotency()} disabled={testingIdemp} className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-emerald-300 bg-white px-3 py-1 text-[10px] font-semibold text-emerald-900">
-                            <ShieldCheck className="h-3 w-3" /> Idempotencia ({activeOrder.idempotencyBlocked})
+                            <ShieldCheck className="h-3 w-3" /> Anti-duplicado ({activeOrder.idempotencyBlocked})
                           </button>
                         </div>
                       ) : activeOrder.status === 'pending_pay' ? (
@@ -672,7 +678,11 @@ export default function App() {
                           )}
                           <button type="button" disabled={charging} onClick={() => void handlePayOrder()} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] py-3.5 text-xs font-bold text-white hover:bg-blue-800 disabled:opacity-45">
                             {charging && <Loader2 className="h-4 w-4 animate-spin" />}
-                            {peyMethod === 'qr' ? 'Generar QR de entrega CoDi®' : 'Enviar cobro Push'}
+                            {charging
+                              ? 'Conectando con Banxico CoDi® vía pey...'
+                              : peyMethod === 'qr'
+                                ? 'Generar QR de entrega CoDi®'
+                                : 'Enviar cobro Push'}
                           </button>
                           {pushError && (
                             <div className="rounded-lg border border-amber-300 bg-amber-50 p-2.5 text-[11px] text-amber-900">
