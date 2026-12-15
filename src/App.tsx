@@ -307,7 +307,7 @@ export default function App() {
     return (
       <div className="blueprint-grid min-h-screen px-4 py-6 text-[#0F172A]">
         {toast && (
-          <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto rounded-xl border border-[#93C5FD] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
+          <div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-[80] pointer-events-auto rounded-xl border border-[#93C5FD] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
             {toast.text}
           </div>
         )}
@@ -402,7 +402,7 @@ export default function App() {
   return (
     <div className="blueprint-grid min-h-screen text-[#0F172A]">
       {toast && (
-        <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-xl border border-[#93C5FD] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
+        <div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-xl border border-[#93C5FD] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
           <div className="flex items-center gap-2">
             <span className={`h-2 w-2 rounded-full ${toast.type === 'ok' ? 'bg-emerald-600' : 'bg-[#EA580C]'}`} />
             <span>{toast.text}</span>
