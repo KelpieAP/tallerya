@@ -1,5 +1,7 @@
 # TallerYa
 
+[![CI](https://github.com/KelpieAP/tallerya/actions/workflows/ci.yml/badge.svg)](https://github.com/KelpieAP/tallerya/actions/workflows/ci.yml)
+
 Cobro de órdenes de reparación, mecánica y tintorería con **CoDi®** vía **pey** a **$0.00 de comisión** y liberación instantánea de **Vale de Entrega QR + Garantía Digital**.
 
 - **Demo en vivo:** https://tallerya.onrender.com
