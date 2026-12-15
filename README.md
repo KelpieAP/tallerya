@@ -5,7 +5,7 @@
 Cobro de órdenes de reparación, mecánica y tintorería con **CoDi®** vía **pey** a **$0.00 de comisión** y liberación instantánea de **Vale de Entrega QR + Garantía Digital**.
 
 - **Demo en vivo:** https://tallerya.onrender.com
-- **Video Demo (YouTube):** https://youtu.be/Wu1uaxFYQ6E
+- **Video Demo (YouTube):** https://youtu.be/p7NxPau721k
 
 <!-- HACKATON-CRITERIA-START -->
 ## Guía rápida para el Jurado (5 Criterios Oficiales · Hackatón México 2026)
@@ -14,11 +14,11 @@ Cobro de órdenes de reparación, mecánica y tintorería con **CoDi®** vía **
 
 | Criterio Oficial (Peso) | Segundo en Video | Qué demuestra | Evidencia en Código |
 | :--- | :---: | :--- | :--- |
-| **1. Uso de CoDi® y API de `pey` (30%)** | [`0:08` Generación QR](https://youtu.be/Wu1uaxFYQ6E?t=8) · [`0:15` Escaneo real](https://youtu.be/Wu1uaxFYQ6E?t=15) | Generación de QR CoDi® real en producción + escaneo en app bancaria | [server/peyClient.ts](server/peyClient.ts) |
-| **2. Impacto y relevancia (25%)** | [`0:00` Problema](https://youtu.be/Wu1uaxFYQ6E?t=0) · [`0:22` Ahorro 4.06%](https://youtu.be/Wu1uaxFYQ6E?t=22) | Talleres mecánicos y de electrónica cobran reparaciones sin comisiones ni contracargos | [README.md](README.md) |
-| **3. Experiencia y diseño (15%)** | [`0:08` Flujo UX](https://youtu.be/Wu1uaxFYQ6E?t=8) | Desglose técnico transparente, QR de entrega en 1 clic y vale QR de garantía digital | [src/App.tsx](src/App.tsx) |
-| **4. Ejecución técnica (15%)** | [`0:22` Webhook e Idempotencia](https://youtu.be/Wu1uaxFYQ6E?t=22) | Validación anti-duplicado de entrega en mostrador, webhook HMAC-SHA256 y garantía de 90 días | [server/index.ts](server/index.ts) · [server/db.ts](server/db.ts) |
-| **5. Originalidad (15%)** | [`0:00` Propuesta](https://youtu.be/Wu1uaxFYQ6E?t=0) · [`0:29` Ventajas](https://youtu.be/Wu1uaxFYQ6E?t=29) | Une el cobro exacto de reparaciones vía CoDi® con un vale QR criptográfico de garantía | [src/App.tsx](src/App.tsx) |
+| **1. Uso de CoDi® y API de `pey` (30%)** | [`0:08` Generación QR](https://youtu.be/p7NxPau721k?t=8) · [`0:15` Escaneo real](https://youtu.be/p7NxPau721k?t=15) | Generación de QR CoDi® real en producción + escaneo en app bancaria | [server/peyClient.ts](server/peyClient.ts) |
+| **2. Impacto y relevancia (25%)** | [`0:00` Problema](https://youtu.be/p7NxPau721k?t=0) · [`0:22` Ahorro 4.06%](https://youtu.be/p7NxPau721k?t=22) | Talleres mecánicos y de electrónica cobran reparaciones sin comisiones ni contracargos | [README.md](README.md) |
+| **3. Experiencia y diseño (15%)** | [`0:08` Flujo UX](https://youtu.be/p7NxPau721k?t=8) | Desglose técnico transparente, QR de entrega en 1 clic y vale QR de garantía digital | [src/App.tsx](src/App.tsx) |
+| **4. Ejecución técnica (15%)** | [`0:22` Webhook e Idempotencia](https://youtu.be/p7NxPau721k?t=22) | Validación anti-duplicado de entrega en mostrador, webhook HMAC-SHA256 y garantía de 90 días | [server/index.ts](server/index.ts) · [server/db.ts](server/db.ts) |
+| **5. Originalidad (15%)** | [`0:00` Propuesta](https://youtu.be/p7NxPau721k?t=0) · [`0:29` Ventajas](https://youtu.be/p7NxPau721k?t=29) | Une el cobro exacto de reparaciones vía CoDi® con un vale QR criptográfico de garantía | [src/App.tsx](src/App.tsx) |
 
 ## Ventajas clave frente a otras propuestas
 
