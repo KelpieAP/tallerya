@@ -438,7 +438,7 @@ export default function App() {
                 });
               }}
               peyMode={config?.peyMode}
-              videoUrl="https://youtu.be/Wu1uaxFYQ6E"
+              videoUrl="https://youtu.be/p7NxPau721k"
               githubRepoUrl={config?.githubRepoUrl}
               onNewOrder={() => setShowAddModal(true)}
               onReset={workshop ? () => void handleReset() : undefined}
@@ -630,8 +630,8 @@ export default function App() {
                             <img src={activeOrder.pickupQrDataUrl} alt="Vale QR de garantía" className="mx-auto h-36 w-36 rounded-xl border border-emerald-200 bg-white p-1.5" />
                           )}
                           <div className="grid grid-cols-2 gap-2">
-                            <button type="button" onClick={() => void handleValidatePickup()} disabled={validating} className="flex cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#1D4ED8] py-2.5 text-xs font-bold text-white">
-                              <ClipboardCheck className="h-3.5 w-3.5" /> Validar entrega
+                            <button type="button" onClick={() => void handleValidatePickup()} disabled={validating || activeOrder.status === 'delivered'} className="flex cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#1D4ED8] py-2.5 text-xs font-bold text-white disabled:cursor-default disabled:opacity-60">
+                              <ClipboardCheck className="h-3.5 w-3.5" /> {activeOrder.status === 'delivered' ? 'Entrega validada ✓' : 'Validar entrega'}
                             </button>
                             <button type="button" onClick={() => setShowReceiptModal(true)} className="flex cursor-pointer items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white py-2.5 text-xs font-bold">
                               <Printer className="h-3.5 w-3.5" /> Imprimir
