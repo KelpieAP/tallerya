@@ -4,6 +4,28 @@ Cobro de órdenes de reparación, mecánica y tintorería con **CoDi®** vía **
 
 - **Demo en vivo:** https://tallerya.onrender.com
 - **Video Demo (YouTube):** https://youtu.be/Wu1uaxFYQ6E
+
+<!-- HACKATON-CRITERIA-START -->
+## Guía rápida para el Jurado (5 Criterios Oficiales · Hackatón México 2026)
+
+> Cada fila enlaza al segundo exacto del video demo (`0:44`) y al archivo de código en este repositorio:
+
+| Criterio Oficial (Peso) | Segundo en Video | Qué demuestra | Evidencia en Código |
+| :--- | :---: | :--- | :--- |
+| **1. Uso de CoDi® y API de `pey` (30%)** | [`0:08` Generación QR](https://youtu.be/Wu1uaxFYQ6E?t=8) · [`0:15` Escaneo real](https://youtu.be/Wu1uaxFYQ6E?t=15) | Generación de QR CoDi® real en producción + escaneo en app bancaria | [server/peyClient.ts](server/peyClient.ts) |
+| **2. Impacto y relevancia (25%)** | [`0:00` Problema](https://youtu.be/Wu1uaxFYQ6E?t=0) · [`0:22` Ahorro 4.06%](https://youtu.be/Wu1uaxFYQ6E?t=22) | Talleres mecánicos y de electrónica cobran reparaciones sin comisiones ni contracargos | [README.md](README.md) |
+| **3. Experiencia y diseño (15%)** | [`0:08` Flujo UX](https://youtu.be/Wu1uaxFYQ6E?t=8) | Desglose técnico transparente, QR de entrega en 1 clic y vale QR de garantía digital | [src/App.tsx](src/App.tsx) |
+| **4. Ejecución técnica (15%)** | [`0:22` Webhook e Idempotencia](https://youtu.be/Wu1uaxFYQ6E?t=22) | Validación anti-duplicado de entrega en mostrador, webhook HMAC-SHA256 y garantía de 90 días | [server/index.ts](server/index.ts) · [server/db.ts](server/db.ts) |
+| **5. Originalidad (15%)** | [`0:00` Propuesta](https://youtu.be/Wu1uaxFYQ6E?t=0) · [`0:29` Ventajas](https://youtu.be/Wu1uaxFYQ6E?t=29) | Une el cobro exacto de reparaciones vía CoDi® con un vale QR criptográfico de garantía | [src/App.tsx](src/App.tsx) |
+
+## Ventajas clave frente a otras propuestas
+
+- **Demo web en 1 clic (sin descargas ni APKs):** funciona directo en cualquier navegador móvil o de escritorio sin instalar apps.
+- **Código 100% abierto y auditable:** frontend + backend completos en GitHub con validación de tipos y build en producción.
+- **Uso multi-endpoint real de `pey`:** `POST /codi/qr` + `POST /codi/pn` (Push) + Standard Webhooks HMAC-SHA256.
+- **Cobros reales a `$0.01 MXN`:** modo jurado activo en producción para validar con cualquier app bancaria de México.
+<!-- HACKATON-CRITERIA-END -->
+
 > **Por qué nace:** Talleres de reparación, mecánicos y tintorerías pierden margen con terminales del 3.5%–4% o cobran solo en efectivo, y las notas de papel se pierden. TallerYa permite aprobar y pagar la orden desde el celular en cuanto está lista y entrega un vale QR con garantía digital verificada.
 
 ---
